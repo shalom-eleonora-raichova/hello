@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eleonora Raichova - Actress Portfolio</title>
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700|Montserrat:400,500,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #d4af37;
+      --secondary-color: #8b4513;
+      --accent-color: #ff6b6b;
+      --text-color: #2c2c2c;
+      --background-color: #fafafa;
+      --header-bg: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header with animated background */
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23d4af37" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+    
+    header h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    header p {
+      margin: 20px 0;
+      font-size: 1.3rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+    
+    .contact-info {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Navigation */
+    nav {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    
+    nav a {
+      color: #fff;
+      margin: 0 25px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Main container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    main {
+      margin-bottom: 50px;
+    }
+    
+    section {
+      margin-bottom: 80px;
+      padding: 60px 0;
+    }
+    
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 50px;
+      color: var(--text-color);
+      position: relative;
+    }
+    
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      transform: translateX(-50%);
+    }
+    
+    /* About section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 50px;
+      align-items: center;
+    }
+    
+    .profile-image {
+      width: 100%;
+      max-width: 400px;
+      height: 500px;
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease;
+    }
+    
+    .profile-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .profile-image::before {
+      content: '📸';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      opacity: 0.7;
+    }
+    
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    /* Experience section */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .experience-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+      border-left: 5px solid var(--primary-color);
+    }
+    
+    .experience-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .experience-card h3 {
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    .experience-card .year {
+      color: var(--secondary-color);
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    /* Skills section */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .skill-tile {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .skill-tile:hover {
+      transform: translateY(-8px) rotate(2deg);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .skill-tile h3 {
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    
+    /* Gallery section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      height: 300px;
+      background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item::before {
+      content: '🎭';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      opacity: 0.6;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: white;
+      padding: 20px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    
+    /* Video section */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    
+    .video-placeholder {
+      width: 100%;
+      height: 450px;
+      background: linear-gradient(45deg, #1a1a1a, #2c2c2c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      position: relative;
+    }
+    
+    .video-placeholder::before {
+      content: '▶️';
+      font-size: 4rem;
+      margin-right: 20px;
+    }
+    
+    /* Contact section */
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .contact-item {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease;
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .contact-item .icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      nav a {
+        margin: 0 15px;
+        font-size: 1rem;
+      }
+      
+      section {
+        padding: 40px 0;
+      }
+      
+      section h2 {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      
+      .container {
+        padding: 0 15px;
+      }
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Loading animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Eleonora Raichova</h1>
+    <p>Professional Actress & Theatre Artist</p>
+    <div class="contact-info">
+      <p>
+        Email: <a href="mailto:eleonora.raichova@example.com" style="color: #fff; text-decoration: underline;">eleonora.raichova@example.com</a> |
+        Phone: +420 123 456 789
+      </p>
+    </div>
+  </header>
+  
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#video">Showreel</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  
+  <div class="container">
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content fade-in">
+          <div class="profile-image"></div>
+          <div class="about-text">
+            <p>
+              I am a passionate actress with over 8 years of experience in theatre, film, and television. 
+              My journey in the performing arts began at the Prague Academy of Performing Arts, where I 
+              developed a deep understanding of character development and emotional storytelling.
+            </p>
+            <p>
+              I specialize in dramatic roles and have a particular affinity for classical theatre, 
+              contemporary drama, and character-driven narratives. My approach to acting combines 
+              traditional Stanislavski techniques with modern improvisation methods, allowing me to 
+              bring authenticity and depth to every character I portray.
+            </p>
+            <p>
+              When I'm not performing, I enjoy directing small productions, teaching acting workshops 
+              for young artists, and exploring the intersection of theatre and digital media.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="experience-grid">
+          <div class="experience-card fade-in">
+            <h3>Lead Actress - "The Glass Menagerie"</h3>
+            <div class="year">2023 - Present</div>
+            <p>Playing the role of Laura Wingfield in Tennessee Williams' classic drama at the National Theatre Prague. A deeply moving portrayal of a fragile character struggling with social anxiety and family dynamics.</p>
+          </div>
+          
+          <div class="experience-card fade-in">
+            <h3>Supporting Role - "The Crown" (Netflix)</h3>
+            <div class="year">2022</div>
+            <p>Featured as a Czechoslovakian diplomat in Season 5, working alongside established actors in this critically acclaimed historical drama series.</p>
+          </div>
+          
+          <div class="experience-card fade-in">
+            <h3>Lead Actress - "Ophelia's Revenge"</h3>
+            <div class="year">2021 - 2022</div>
+            <p>Starred in this contemporary adaptation of Hamlet, bringing a fresh perspective to Shakespeare's classic character through modern feminist interpretation.</p>
+          </div>
+          
+          <div class="experience-card fade-in">
+            <h3>Ensemble Member - Prague Shakespeare Company</h3>
+            <div class="year">2019 - 2021</div>
+            <p>Performed in multiple productions including "A Midsummer Night's Dream," "Macbeth," and "The Tempest," developing versatility in classical roles.</p>
+          </div>
+          
+          <div class="experience-card fade-in">
+            <h3>Film Debut - "Shadows of Prague"</h3>
+            <div class="year">2020</div>
+            <p>Made my feature film debut in this Czech independent drama, playing a young woman navigating post-communist Prague in the 1990s.</p>
+          </div>
+          
+          <div class="experience-card fade-in">
+            <h3>Voice Acting - Various Projects</h3>
+            <div class="year">2018 - Present</div>
+            <p>Provided voice-over work for documentaries, audiobooks, and animated films, showcasing versatility in vocal performance and character creation.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="skills">
+        <h2>Skills & Specializations</h2>
+        <div class="skills-container">
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">🎭</span>
+            <h3>Classical Theatre</h3>
+            <p>Shakespeare, Chekhov, Ibsen, and other classical playwrights with focus on period authenticity and emotional depth.</p>
+          </div>
+          
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">🎬</span>
+            <h3>Film & Television</h3>
+            <p>Screen acting techniques, camera awareness, and adaptation of theatrical skills for intimate storytelling.</p>
+          </div>
+          
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">🎤</span>
+            <h3>Voice Work</h3>
+            <p>Voice-over, dubbing, audiobook narration, and vocal character development across multiple languages.</p>
+          </div>
+          
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">💃</span>
+            <h3>Movement & Dance</h3>
+            <p>Physical theatre, contemporary dance, stage combat, and body language mastery for character expression.</p>
+          </div>
+          
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">🎨</span>
+            <h3>Character Development</h3>
+            <p>Stanislavski method, Meisner technique, and improvisation for authentic character creation and emotional truth.</p>
+          </div>
+          
+          <div class="skill-tile fade-in">
+            <span class="skill-icon">🌍</span>
+            <h3>Languages</h3>
+            <p>Native Czech, fluent English, conversational German, and basic French for international productions.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="gallery">
+        <h2>Portfolio Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>The Glass Menagerie</h4>
+              <p>Laura Wingfield - National Theatre Prague</p>
+            </div>
+          </div>
+          
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>Ophelia's Revenge</h4>
+              <p>Contemporary Hamlet adaptation</p>
+            </div>
+          </div>
+          
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>The Crown</h4>
+              <p>Czechoslovakian diplomat - Netflix</p>
+            </div>
+          </div>
+          
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>A Midsummer Night's Dream</h4>
+              <p>Hermia - Prague Shakespeare Company</p>
+            </div>
+          </div>
+          
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>Shadows of Prague</h4>
+              <p>Feature film debut</p>
+            </div>
+          </div>
+          
+          <div class="gallery-item fade-in">
+            <div class="gallery-overlay">
+              <h4>Macbeth</h4>
+              <p>Lady Macduff - Classical production</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section id="video">
+        <h2>Showreel</h2>
+        <div class="video-container fade-in">
+          <div class="video-placeholder">
+            Professional Showreel - Click to play
+          </div>
+          <!-- Uncomment and add actual video when available -->
+          <!--
+          <video controls poster="showreel-poster.jpg">
+            <source src="showreel.mp4" type="video/mp4">
+            <source src="showreel.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+          -->
+        </div>
+      </section>
+      
+      <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-content fade-in">
+          <p>
+            I'm always excited to discuss new projects and creative collaborations. 
+            Whether you're looking for a lead actress for your next production or need 
+            voice-over talent for your project, I'd love to hear from you.
+          </p>
+          
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="icon">📧</span>
+              <h4>Email</h4>
+              <p><a href="mailto:eleonora.raichova@example.com">eleonora.raichova@example.com</a></p>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">📱</span>
+              <h4>Phone</h4>
+              <p>+420 123 456 789</p>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">🎭</span>
+              <h4>Agent</h4>
+              <p>Prague Talent Agency<br>agent@praguetalent.cz</p>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">📍</span>
+              <h4>Location</h4>
+              <p>Prague, Czech Republic<br>Available for travel</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <footer>
+    <p>&copy; 2025 Eleonora Raichova. All rights reserved.</p>
+  </footer>
+  
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Fade-in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all fade-in elements
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Add click handler for video placeholder
+    document.querySelector('.video-placeholder').addEventListener('click', function() {
+      alert('Video would play here! Replace the placeholder with actual video element when ready.');
+    });
+    
+    // Add hover effects for gallery items
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.05) rotate(1deg)';
+      });
+      
+      item.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1) rotate(0deg)';
+      });
+    });
+  </script>
+</body>
+</html>
